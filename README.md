@@ -4,9 +4,6 @@ Portfolio professionnel réalisé dans le cadre du **BTS Services Informatiques 
 
 🔗 **Voir le site :** https://basiiima.github.io/portfolio/
 
-> Remplace `TON-PSEUDO` par ton identifiant GitHub une fois GitHub Pages activé
-> (Settings > Pages > branche `main`, dossier `/ (root)`).
-
 ## À propos
 
 Technicien informatique au Commissariat au Numérique de Défense (CND), Ministère des armées, et étudiant en BTS SIO. Ce site présente mon parcours, mon entreprise, ma mission, mes réalisations et ma veille technologique.
