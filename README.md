@@ -1,9 +1,8 @@
-[README.md](https://github.com/user-attachments/files/35860304/README.md)
 # Portfolio de Raphaël Cochelin
 
 Portfolio professionnel réalisé dans le cadre du **BTS Services Informatiques aux Organisations (SIO), option SISR**, session 2026/2027, à **Schola Nova**.
 
-🔗 **Voir le site :** https://TON-PSEUDO.github.io/portfolio7/
+🔗 **Voir le site :** https://basiiima.github.io/portfolio7/
 
 > Remplace `TON-PSEUDO` par ton identifiant GitHub une fois GitHub Pages activé
 > (Settings > Pages > branche `main`, dossier `/ (root)`).
