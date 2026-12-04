@@ -1178,3 +1178,288 @@ span.nav-titre::after {
   width: min(1300px, 94vw);
   max-width: none;
 }
+
+
+/* =========================================================
+   THÈME "HUD" (interface futuriste bleu / rouge)
+   Placé à la fin du fichier : ces règles complètent ou
+   remplacent le style de base ci-dessus.
+   Pour revenir à l'ancien design, supprime tout ce bloc.
+   ========================================================= */
+:root {
+  --police-titre: 'Orbitron', 'Consolas', 'Courier New', monospace;
+  --police-menu: 'Rajdhani', 'Segoe UI', sans-serif;
+  --hud-bleu: #9fd3ff;                    /* bleu clair lumineux */
+  --hud-bleu-trait: rgba(90, 180, 255, 0.4);
+}
+
+/* ---- Grille de fond (suit légèrement la souris, voir script.js) ---- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(90, 180, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(90, 180, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -14px);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+          mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+
+/* ---- En-tête : barre d'état ---- */
+.site-header {
+  border-bottom: 1px solid var(--hud-bleu-trait);
+  background: rgba(0, 12, 28, 0.65);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 24px rgba(0, 120, 255, 0.25);
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hud-bleu);
+  text-shadow: 0 0 10px rgba(90, 180, 255, 0.8);
+}
+
+.logo::before {
+  content: "▌";
+  margin-right: 0.5rem;
+  color: var(--rouge-france);
+  text-shadow: 0 0 8px var(--rouge-france);
+}
+
+.nav-menu a,
+.nav-titre {
+  font-family: var(--police-menu);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.nav-menu a:hover,
+.nav-titre:hover {
+  text-decoration: none;
+  color: var(--hud-bleu);
+  text-shadow: 0 0 10px rgba(90, 180, 255, 0.9);
+}
+
+.nav-dropdown {
+  background: rgba(0, 12, 28, 0.94);
+  border: 1px solid var(--hud-bleu-trait);
+  border-radius: 0;
+  box-shadow: 0 0 18px rgba(0, 120, 255, 0.35);
+}
+
+/* ---- Accueil : anneaux lumineux derrière le titre ---- */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+  transition: translate 0.25s ease-out;   /* déplacement doux avec la souris */
+}
+
+/* Anneau bleu en pointillés : tourne lentement et suit la souris */
+.hero::before {
+  width: 520px;
+  height: 520px;
+  border: 2px dashed rgba(90, 180, 255, 0.45);
+  box-shadow: 0 0 40px rgba(0, 120, 255, 0.35), inset 0 0 40px rgba(0, 120, 255, 0.25);
+  translate: calc(var(--px, 0) * 22px) calc(var(--py, 0) * 22px);
+  animation: hud-rotation 40s linear infinite;
+}
+
+/* Anneau rouge : se déplace en sens inverse (effet de profondeur) */
+.hero::after {
+  width: 400px;
+  height: 400px;
+  border: 1px solid rgba(239, 65, 53, 0.55);
+  box-shadow: 0 0 30px rgba(239, 65, 53, 0.35), inset 0 0 30px rgba(239, 65, 53, 0.2);
+  translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -16px);
+}
+
+@keyframes hud-rotation {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.hero h1 {
+  font-family: var(--police-titre);
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 18px rgba(90, 180, 255, 0.8);
+}
+
+.hero .highlight {
+  color: var(--texte-clair);
+  border-bottom: 2px solid var(--rouge-france);
+  box-shadow: 0 6px 14px -6px var(--rouge-france);
+}
+
+.hero p {
+  font-family: var(--police-menu);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--hud-bleu);
+}
+
+.hero p::before {
+  content: "> ";
+  color: var(--rouge-france);
+}
+
+/* ---- Titres des pages ---- */
+.page-outil h1 {
+  font-family: var(--police-titre);
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 16px rgba(90, 180, 255, 0.7);
+}
+
+/* ---- Cartes : coins coupés, contour bleu, halo qui suit la souris ----
+   --mx et --my (position de la souris dans la carte) sont mis à jour par script.js */
+.carte-texte,
+.cv-carte {
+  border-radius: 0;
+  border: 1px solid var(--hud-bleu-trait);
+  background:
+    radial-gradient(circle at var(--mx, -200px) var(--my, -200px), rgba(90, 180, 255, 0.16), transparent 240px),
+    rgba(0, 16, 36, 0.6);
+  box-shadow: inset 0 0 30px rgba(0, 120, 255, 0.08);
+  transition: border-color 0.25s ease;
+}
+
+.carte-texte {
+  clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px);
+}
+
+.carte-texte:hover,
+.cv-carte:hover {
+  border-color: rgba(159, 211, 255, 0.75);
+}
+
+.carrousel-slide h2 {
+  font-family: var(--police-titre);
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 14px rgba(90, 180, 255, 0.8);
+}
+
+.carrousel-fleche {
+  border-radius: 0;
+  border: 1px solid rgba(90, 180, 255, 0.7);
+  box-shadow: 0 0 12px rgba(90, 180, 255, 0.5);
+}
+
+.carrousel-fleche:hover {
+  background: rgba(239, 65, 53, 0.35);
+  border-color: var(--rouge-france);
+  box-shadow: 0 0 16px rgba(239, 65, 53, 0.7);
+}
+
+/* ---- Boutons et captures : réaction au survol ---- */
+.bouton-telecharger:hover {
+  box-shadow: 0 0 22px rgba(90, 180, 255, 0.7), 0 0 22px rgba(239, 65, 53, 0.5);
+}
+
+.capture-outil img {
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.capture-outil img:hover {
+  border-color: rgba(159, 211, 255, 0.8);
+  box-shadow: 0 0 26px rgba(90, 180, 255, 0.55);
+}
+
+/* ---- Apparition d'une page quand on change de rubrique ---- */
+.vue.vue-active {
+  animation: hud-entree 0.45s ease both;
+}
+
+@keyframes hud-entree {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- Souris : halo lumineux + petit anneau (créés par script.js) ---- */
+.hud-lueur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 600px;
+  height: 600px;
+  margin: -300px 0 0 -300px;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(90, 180, 255, 0.16), rgba(239, 65, 53, 0.05) 45%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.hud-reticule {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  z-index: 10000;
+  pointer-events: none;
+  border: 1px solid rgba(159, 211, 255, 0.55);   /* anneau fin et discret */
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease, scale 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.hud-lueur.hud-visible,
+.hud-reticule.hud-visible { opacity: 1; }
+
+/* Au-dessus d'un lien ou d'un bouton : l'anneau grossit et se teinte légèrement de rouge */
+.hud-reticule.hud-cible {
+  scale: 1.9;
+  border-color: rgba(239, 65, 53, 0.8);
+  background: rgba(239, 65, 53, 0.12);
+}
+
+/* Au clic : l'anneau se resserre */
+.hud-reticule.hud-clic { scale: 0.6; }
+
+/* Respect des personnes qui préfèrent moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .vue.vue-active { animation: none; }
+}
+
+/* Écrans moyens : le menu en capitales est plus large, le logo passe donc
+   au-dessus du menu plus tôt pour ne pas le chevaucher */
+@media (max-width: 1500px) {
+  .site-header {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .logo {
+    position: static;
+  }
+}

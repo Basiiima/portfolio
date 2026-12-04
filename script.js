@@ -176,3 +176,81 @@ document.querySelectorAll(".capture-outil").forEach((figure) => {
   });
 });
 
+
+
+// =============================================================
+// THÈME HUD : INTERACTIONS AVEC LA SOURIS
+// -------------------------------------------------------------
+// 1. Un halo lumineux et un petit anneau suivent la souris (avec un
+//    léger retard pour un effet fluide).
+// 2. Les anneaux de l'accueil et la grille de fond bougent un peu
+//    selon la position de la souris (effet de profondeur).
+// 3. Les cartes s'éclairent à l'endroit où se trouve la souris.
+// 4. L'anneau grossit sur les liens/boutons et se resserre au clic.
+// Désactivé sur écran tactile et si l'utilisateur préfère moins
+// d'animations.
+// =============================================================
+(function () {
+  const prefereMoinsDAnimations = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ecranTactile = window.matchMedia("(hover: none)").matches;
+  if (prefereMoinsDAnimations || ecranTactile) return;
+
+  const racine = document.documentElement;
+
+  // Création des deux éléments décoratifs (halo + anneau)
+  const lueur = document.createElement("div");
+  lueur.className = "hud-lueur";
+  const reticule = document.createElement("div");
+  reticule.className = "hud-reticule";
+  document.body.append(lueur, reticule);
+
+  // Position réelle de la souris, et positions affichées (qui rattrapent la souris)
+  let sourisX = window.innerWidth / 2, sourisY = window.innerHeight / 2;
+  let reticuleX = sourisX, reticuleY = sourisY;
+  let lueurX = sourisX, lueurY = sourisY;
+
+  document.addEventListener("mousemove", (evenement) => {
+    sourisX = evenement.clientX;
+    sourisY = evenement.clientY;
+
+    // Position de la souris entre -1 et 1 (sert aux effets de profondeur en CSS)
+    racine.style.setProperty("--px", ((sourisX / window.innerWidth) * 2 - 1).toFixed(3));
+    racine.style.setProperty("--py", ((sourisY / window.innerHeight) * 2 - 1).toFixed(3));
+
+    lueur.classList.add("hud-visible");
+    reticule.classList.add("hud-visible");
+
+    // L'anneau grossit au-dessus d'un élément cliquable
+    const cible = evenement.target.closest("a, button, .capture-outil, .carrousel-points span");
+    reticule.classList.toggle("hud-cible", Boolean(cible));
+
+    // Halo dans la carte survolée
+    const carte = evenement.target.closest(".carte-texte, .cv-carte");
+    if (carte) {
+      const zone = carte.getBoundingClientRect();
+      carte.style.setProperty("--mx", (sourisX - zone.left) + "px");
+      carte.style.setProperty("--my", (sourisY - zone.top) + "px");
+    }
+  });
+
+  // La souris quitte la fenêtre : on cache les effets
+  document.addEventListener("mouseleave", () => {
+    lueur.classList.remove("hud-visible");
+    reticule.classList.remove("hud-visible");
+  });
+
+  document.addEventListener("mousedown", () => reticule.classList.add("hud-clic"));
+  document.addEventListener("mouseup", () => reticule.classList.remove("hud-clic"));
+
+  // Boucle d'animation : le halo et l'anneau rattrapent doucement la souris
+  function animer() {
+    reticuleX += (sourisX - reticuleX) * 0.25;
+    reticuleY += (sourisY - reticuleY) * 0.25;
+    lueurX += (sourisX - lueurX) * 0.08;
+    lueurY += (sourisY - lueurY) * 0.08;
+    reticule.style.translate = reticuleX + "px " + reticuleY + "px";
+    lueur.style.translate = lueurX + "px " + lueurY + "px";
+    requestAnimationFrame(animer);
+  }
+  animer();
+})();
