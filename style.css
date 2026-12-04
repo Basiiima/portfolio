@@ -734,3 +734,447 @@ span.nav-titre::after {
 .statut--erreur {
   color: #ff8a80;
 }
+
+/* =========================================================
+   VEILLE : PARTIE TITRE (titre accrocheur du thème)
+   Bloc centré en haut de la carte, séparé du contenu par un
+   filet fin. Les sélecteurs commencent par ".carte-texte" pour
+   passer devant les styles génériques de la carte (h2 en
+   majuscules, paragraphes, etc.).
+   ========================================================= */
+.carte-texte .veille-entete {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.carte-texte .veille-etiquette {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 0.75rem;
+}
+
+.carte-texte h2.veille-accroche {
+  font-size: 2rem;
+  line-height: 1.25;
+  text-transform: none;
+  letter-spacing: normal;
+  border: none;
+  border-image: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.carte-texte .veille-sous-titre {
+  font-style: italic;
+  opacity: 0.85;
+  margin: 0;
+}
+
+/* Liste des sources : liens bien visibles sur le fond sombre */
+.carte-texte .veille-sources a {
+  color: var(--texte-clair);
+  text-decoration: underline;
+}
+
+/* Sous-titres numérotés à l'intérieur d'une carte de texte (ex : étapes de la veille) */
+.carte-texte h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--texte-clair);
+}
+
+/* =========================================================
+   CARROUSEL DE TITRES (flèches gauche / droite)
+   - .carrousel-fenetre cache ce qui dépasse
+   - .carrousel-piste aligne tous les titres côte à côte ;
+     le script la décale vers la gauche pour changer de titre
+   - chaque .carrousel-slide occupe 100 % de la largeur visible
+   ========================================================= */
+.carrousel-ligne {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carrousel-fenetre {
+  flex: 1;
+  overflow: hidden;
+}
+
+.carrousel-piste {
+  display: flex;
+  transition: transform 0.45s ease;
+}
+
+.carrousel-slide {
+  flex: 0 0 100%;          /* un titre = toute la largeur visible */
+  min-height: 220px;       /* de la place pour développer à l'oral */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Le titre est plus grand que dans une carte de texte classique */
+.carrousel-slide h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  text-align: center;
+}
+
+/* ---- Boutons flèches (ronds, style verre) ---- */
+.carrousel-fleche {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texte-clair);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carrousel-fleche:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+
+/* ---- Points de position ---- */
+.carrousel-points {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.carrousel-point {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.carrousel-point--actif {
+  background: var(--texte-clair);
+  transform: scale(1.25);
+}
+
+@media (max-width: 800px) {
+  .carrousel-slide h2 {
+    font-size: 1.3rem;
+  }
+  .carrousel-fleche {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.6rem;
+  }
+}
+
+
+/* =========================================================
+   E5 : TABLEAU DE SYNTHÈSE DES RÉALISATIONS PROFESSIONNELLES
+   Reprend le tableau officiel du BTS SIO : informations du
+   candidat, puis un tableau à 3 groupes de lignes (en cours de
+   formation, 1re année, 2e année). Les compétences, qui sont
+   écrites à la verticale dans le PDF, sont ici lisibles à
+   l'horizontale. Si l'écran est étroit, le tableau défile.
+   ========================================================= */
+.page-tableau {
+  max-width: 1400px;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.page-tableau h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-outil .e5-etiquette {
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+
+/* ---- Informations du candidat ---- */
+.e5-infos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.e5-infos > div {
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+}
+
+.e5-infos-large {
+  grid-column: 1 / -1;
+}
+
+.e5-infos dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.e5-infos dd {
+  min-height: 1.5rem;
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+}
+
+/* ---- Tableau ---- */
+.e5-conteneur {
+  overflow-x: auto;        /* défilement horizontal si l'écran est étroit */
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+}
+
+.e5-tableau {
+  width: 100%;
+  min-width: 1150px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.85rem;
+}
+
+.e5-col-realisation { width: 22%; }
+.e5-col-periode     { width: 8%; }
+.e5-col-competence  { width: 11.7%; }
+
+.e5-tableau th,
+.e5-tableau td {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 0.6rem;
+}
+
+/* ---- En-têtes ---- */
+.e5-tableau thead th {
+  vertical-align: top;
+  background: rgba(255, 255, 255, 0.09);
+  font-weight: 600;
+}
+
+.e5-entete-realisation,
+.e5-entete-periode {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.e5-precision {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.e5-competence-titre {
+  display: block;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.4rem;
+  text-align: center;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--bleu-france), var(--blanc-france), var(--rouge-france)) 1;
+}
+
+.e5-competence ul {
+  list-style: none;
+}
+
+.e5-competence li {
+  position: relative;
+  margin-bottom: 0.35rem;
+  padding-left: 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.35;
+  opacity: 0.9;
+}
+
+.e5-competence li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+}
+
+/* ---- Lignes de groupe (cours de formation, 1re année, 2e année) ---- */
+.e5-groupe th {
+  padding: 0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ---- Cases à remplir ---- */
+.e5-tableau tbody td {
+  height: 2.6rem;
+  text-align: center;
+}
+
+.e5-tableau tbody td:first-child {
+  text-align: left;
+}
+
+.e5-tableau tbody tr:not(.e5-groupe):hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+
+/* =========================================================
+   CAPTURE D'ÉCRAN D'UN OUTIL (ex : Active Directory)
+   L'image s'adapte à la largeur de l'écran, avec un cadre
+   discret pour la détacher du fond.
+   ========================================================= */
+.capture-outil {
+  width: 100%;
+  max-width: 950px;
+  margin: 1.5rem auto 0;
+}
+
+.capture-outil img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Page d'outil avec une grande capture d'écran : on élargit la page */
+.page-capture {
+  max-width: 1400px;
+}
+
+.page-capture .capture-outil {
+  max-width: 1300px;
+}
+
+/* Clic sur la capture : elle passe à sa taille réelle (défilement horizontal) */
+.capture-outil img {
+  cursor: zoom-in;
+}
+
+.capture-outil figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+.capture-outil--agrandie {
+  overflow-x: auto;
+}
+
+.capture-outil--agrandie img {
+  width: auto;
+  max-width: none;
+  cursor: zoom-out;
+}
+
+.capture-outil--agrandie figcaption {
+  text-align: left;
+}
+
+
+
+/* =========================================================
+   PAGE CERTIFICATION : badge(s) + certificat
+   ========================================================= */
+.certif-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.certif-badge {
+  margin: 0;
+  text-align: center;
+}
+
+.certif-badge img {
+  display: block;
+  width: 180px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+.certif-badge figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.certif-titre {
+  text-align: center;
+  margin-bottom: 0.2rem;
+}
+
+.certif-info {
+  text-align: center;
+  opacity: 0.75;
+  margin-top: 0;
+}
+
+/* Sur la page Certification, le bouton garde de l'espace au-dessus */
+#presentation-certification .cv-actions {
+  margin: 1.2rem 0 1.5rem;
+}
+
+
+/* ---- Cases cochées du tableau E5 (orange, comme le tableau officiel) ---- */
+.e5-tableau tbody td.e5-oui {
+  background: rgba(243, 156, 18, 0.85);
+  color: #fff;
+}
+
+/* Puces sous l'intitulé d'une réalisation */
+.e5-puces {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+
+/* =========================================================
+   ORGANIGRAMME (page Entreprise)
+   La page est étroite (texte) : l'image est centrée et plus
+   large que la colonne de texte, dans la limite de l'écran.
+   ========================================================= */
+.organigramme-titre {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.capture-large {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1300px, 94vw);
+  max-width: none;
+}
